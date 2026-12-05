@@ -15,12 +15,24 @@
         <canvas id="cursor-canvas"></canvas>
 
         <!-- HINTERGRUND-DIASHOW FÜR MODUS 'OFF' -->
-        <div class="bg-slideshow" id="bg-slideshow">
-            <img src="bilder/bild8.jpeg" alt="" class="bg-slide-img is-active">
-                <img src="bilder/bild9.jpeg" alt="" class="bg-slide-img">
-                <img src="bilder/bild10.jpeg" alt="" class="bg-slide-img">
+        <div id="bg-slideshow" class="bg-slideshow">
+            <!-- Slide 1 (Standardmäßig aktiv) -->
+            <div class="bg-slide is-active">
+                <img src="bilder/Torres blancas-weiss.png" class="slide-base" alt="">
+                <img src="bilder/Torres blancas-rot.png" class="slide-hover" alt="">
+            </div>
+            <!-- Slide 2 -->
+            <div class="bg-slide">
+                <img src="bilder/guerzenich-weiss.png" class="slide-base" alt="">
+                <img src="bilder/guerzenich-rot.png" class="slide-hover" alt="">
+            </div>
+            <!-- Slide 3 -->
+            <div class="bg-slide">
+                <img src="bilder/herz-weiss.png" class="slide-base" alt="">
+                <img src="bilder/herz-rot.png" class="slide-hover" alt="">
             </div>
         </div>
+
 
 
         <div class="brand">
@@ -136,25 +148,177 @@
             </div>
         </div>
 
+        <!-- CRS OVERLAY -->
+        <div id="crs-overlay" class="crs-overlay">
+            <div class="crs-content">
+                <div class="crs-header">
+                    <div id="crs-close" class="close-btn" role="button" tabindex="0" aria-label="Schließen">
+                        <div class="close-icon">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crs-body">
+                    <!-- Linke gestrichelte Linie -->
+                    <div class="crs-line crs-line-left"></div>
+
+                    <!-- Mehrzeiliger Text mit exakt 10px Abstand zu den Linien -->
+                    <div class="crs-text">
+                        
+                        <!--<p>carl richard schmachtenberg</p>
+                        <p>&ensp;</p> -->
+                        
+                        <p>EDUCATION</p>
+                        <p>
+                            <span class="crs-row">
+                                <span>06/2026 - ongoing</span>
+                                <a href="https://www.uni-weimar.de/de/universitaet/fakultaeten/architektur-und-urbanistik/professuren/kunst-und-kulturgeschichte/" target="_blank" rel="noopener noreferrer">
+                                    Student Research Assistant <br> 
+                                    Chair of Art History and Cultural History - Bauhaus-Universit&#228t Weimar
+                                </a>
+                            </span>
+                        </p>
+                        <p>
+                            <span class="crs-row">
+                                <span>10/2025 - 02/2026</span>
+                                <a href="https://www.architettura.uniroma1.it" target="_blank" rel="noopener noreferrer">
+                                    Universit&#224; degli Studi di Roma &#187;La Sapienza&#171;<br> 
+                                    Erasmus-Scholarship
+                                </a>
+                            </span>
+                        </p>
+                        <p>
+                            <span class="crs-row">
+                                <span>10/2023 - ongoing</span>
+                                <a href="https://www.uni-weimar.de/de/studium/studiengaenge/bachelor-architektur-bsc/" target="_blank" rel="noopener noreferrer">
+                                    Bauhaus-Universit&#228t Weimar <br> 
+                                    Bachelor of Science Architektur
+                                </a>
+                            </span>
+                        </p>
+                        <p>
+                            <span class="crs-row">
+                                <span>10/2022 - 09/2023</span>
+                                <a href="https://www.tu.berlin/en/studying/study-programs/pre-study-orientation-program" target="_blank" rel="noopener noreferrer">
+                                    Technische Universit&#228t Berlin<br> 
+                                    pre-study orientation program &#187;MINTgr&#252n&#171;
+                                </a>
+                            </span>
+                        </p>
+                        <p>
+                            <span class="crs-row">
+                                <span>08/2014 - 07/2022</span>
+                                <a href="https://www.siemens-gymnasium-berlin.de" target="_blank" rel="noopener noreferrer">
+                                    Werner-von-Siemens-Gymnasium Berlin<br> 
+                                    Abitur with Biology and Art as proficiency classes - grade 1,0
+                                </a>
+                            </span>
+                        </p>
+                        <p>&ensp;</p>
+                        <p>EXPERIENCE</p>
+                        <p>
+                            <span class="crs-row">
+                                <span>03/2025</span>
+                                <a href="https://arc1706.com/?lang=de" target="_blank" rel="noopener noreferrer">
+                                    ARC1706 AG Zurich <br> 
+                                    internship 1 month
+                                </a>
+                            </span>
+                        </p>
+                        <p>
+                            <span class="crs-row">
+                                <span>09/2024</span>
+                                <a href="https://www.welparchitekten.de" target="_blank" rel="noopener noreferrer">
+                                    Welp Architekten Gbr Berlin <br> 
+                                    internship 3 weeks
+                                </a>
+                            </span>
+                        </p>
+                        <p>
+                            <span class="crs-row">
+                                <span>08/2024 - 09/2024</span>
+                                <a href="https://www.uni-heidelberg.de/en/institutions/university-administration/division-3-planning-construction-and-safety" target="_blank" rel="noopener noreferrer">
+                                    Universit&#228t Heidelberg - Division Planning, Construction and Safety <br> 
+                                    internship 4 weeks, building management and development
+                                </a>
+                            </span>
+                        </p>
+                        <p>
+                            <span class="crs-row">
+                                <span>02/2023 - 05/2023</span>
+                                <a href="https://www.arnoldundgladisch.de" target="_blank" rel="noopener noreferrer">
+                                    Arnold und Gladisch Objektplanung Generalplanung GmbH Berlin <br> 
+                                    internship 3 months
+                                </a>
+                            </span>
+                        </p>
+                        <p>
+                            <span class="crs-row">
+                                <span>06/2019</span>
+                                <a href="https://l-a-v-a.com" target="_blank" rel="noopener noreferrer">
+                                    Laboratory for Visionary Architecture (LAVA) Berlin <br> 
+                                    student's internship
+                                </a>
+                            </span>
+                        </p>
+                        <p>&ensp;</p>
+                        <p>VOLUNTEERING</p>
+                        <p>
+                            <span class="crs-row">
+                                <span>04/2024 - 09/2025</span>
+                                <a href="https://m18.uni-weimar.de" target="_blank" rel="noopener noreferrer">
+                                    Initiative Coordination Unit <br> 
+                                    of the Student Representation (StuKo) at Bauhaus-Universit&#228t Weimar
+                                </a>
+                            </span>
+                        </p>
+                        <p>
+                            <span class="crs-row"><span>05/2023</span><a href="https://youth.europa.eu/solidarity/mission_en" target="_blank" rel="noopener noreferrer">Volunteering with the European Solidarity Corps</a></span>
+                            <span class="crs-row"><span></span><a href="https://www.volontariatotrentino.it/news/community_urban_farming_lifestyles_cufl_0" target="_blank" rel="noopener noreferrer">&#187;Sustainability Lifestyles and Urban Gardening&#171; in Trento, Italy</a></span>
+                        </p>
+                        <p></p>
+                        <p></p>
+                        <p></p>
+                        <p></p>
+                        <p></p>
+                        <p></p>
+                    </div>
+
+                    <!-- Rechte gestrichelte Linie -->
+                    <div class="crs-line crs-line-right"></div>
+                </div>
+            </div>
+        </div>
+
+
         <script src="script.js">
         </script>
+
+        <!-- Impressum-Button unten links -->
+        <div id="impressum-container" class="impressum-container" role="button" tabindex="0">
+            <span class="impressum-label">impressum</span>
+            <span class="impressum-text">&copy; 2026 - design &amp; code by crs</span>
+        </div>
+
 
         <!-- ANIMATION STEUERUNG UNTEN RECHTS -->
         <div class="animation-menu-container" id="animation-menu-container">
             <div class="filter-btn" id="animation-button" role="button" tabindex="0">animation</div>
 
-            <div class="anim-options" id="animation-options">
-                <span class="anim-opt active" data-anim="a" role="button" tabindex="0">&#9734</span>
+            <div class="anim-options">
+                <span class="anim-opt" data-anim="a" role="button" tabindex="0">&#9734</span>
                 <span class="anim-opt" data-anim="b" role="button" tabindex="0">&#43612</span>
-                <span class="anim-opt" data-anim="off" role="button" tabindex="0">off</span>
+                <span class="anim-opt active" data-anim="off" role="button" tabindex="0">off</span>
             </div>
         </div>
 
         <!-- HINWEIS FÜR ZEICHENMODUS (UNTEN MITTE) -->
         <div class="draw-hint" id="draw-hint">
-            <div>halte &#127350; zum gl&#228tten</div>
-            <div>klicke &#127367; zum l&#246schen</div>
-            <div>&#127362; zum speichern</div>
+            <div>hold &#127350; to smoothen out</div>
+            <div>click &#127367; to delete</div>
+            <div>click &#127362; to safe</div>
         </div>
     </body>
 </html>
