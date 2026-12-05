@@ -25,7 +25,7 @@ let isShrinking = false;
 let isPaused = false;
 
 // --- ZUSTANDSVARIABLEN FÜR MODUS A, B UND OFF ---
-let currentAnimationMode = 'a'; // 'a' = Wurzeln, 'b' = Zeichnen, 'off' = Aus
+let currentAnimationMode = 'off'; // 'a' = Wurzeln, 'b' = Zeichnen, 'off' = Aus
 let isDrawing = false;
 let isSmoothing = false;
 let smoothX = 0;
@@ -181,10 +181,10 @@ document.addEventListener('mousemove', (e) => {
     if (elementUnderCursor) {
         const tagName = elementUnderCursor.tagName.toLowerCase();
         const isInWorkGallery = elementUnderCursor.closest('.work-gallery');
-        const isImage = tagName === 'img' || elementUnderCursor.closest('.gallery-item');
-        const isBackground = (tagName === 'body' || tagName === 'html') && currentAnimationMode !== 'off';
+        const isImage = tagName === 'img' || elementUnderCursor.closest('.gallery-item') || elementUnderCursor.closest('.bg-slide');
+        const isBackground = (tagName === 'body' || tagName === 'html' || elementUnderCursor.classList.contains('bg-slideshow'));
 
-        if (isBackground || (isInWorkGallery && !isImage)) {
+        if ((isBackground || (isInWorkGallery && !isImage)) && !isImage) {
             cursor.classList.remove('active-blend');
         } else {
             cursor.classList.add('active-blend');
@@ -304,7 +304,7 @@ mainLoop();
 
 // --- HOVER-ERKENNUNG FÜR CURSOR-STERN (INKL. NEUER BUTTONS) ---
 document.addEventListener('mouseover', (e) => {
-    if (e.target.closest('a, button, .filter, .filter-btn, .filter-opt, .anim-opt, [role="button"]')) {
+    if (e.target.closest('a, button, .filter, .filter-btn, .filter-opt, .anim-opt, .impressum-container, [role="button"]')) {
         isHovering = true;
     }
 });
@@ -402,9 +402,67 @@ const crsButton = document.getElementById('crs-button');
 const menuButton = document.getElementById('menu-button');
 const menuDropdown = document.getElementById('menu-dropdown');
 
-function handleCrsAction() {
-    alert('CRS!');
+// --- CRS OVERLAY STEUERUNG (ROBUST) ---
+function openCrsOverlay() {
+    const crsOverlay = document.getElementById('crs-overlay');
+    const workGallery = document.getElementById('work-gallery');
+    const menuButton = document.getElementById('menu-button');
+    const menuDropdown = document.getElementById('menu-dropdown');
+
+    if (!crsOverlay) {
+        console.error('Fehler: #crs-overlay wurde im HTML nicht gefunden!');
+        return;
+    }
+
+    // Falls Work-Galerie noch offen ist -> sauber schließen
+    if (workGallery && workGallery.classList.contains('is-visible')) {
+        document.body.classList.remove('work-open');
+        workGallery.classList.remove('is-visible');
+        if (typeof resetAllFilters === 'function') resetAllFilters();
+    }
+
+    // Falls Menü-Dropdown offen ist -> schließen
+    if (menuButton && menuDropdown) {
+        menuButton.classList.remove('is-active');
+        menuDropdown.classList.remove('is-open');
+    }
+
+    document.body.classList.add('overlay-open');
+    crsOverlay.classList.remove('is-closing');
+    crsOverlay.classList.remove('is-visible');
+    void crsOverlay.offsetWidth;
+    crsOverlay.classList.add('is-visible');
 }
+
+function closeCrsOverlaySmoothly() {
+    const crsOverlay = document.getElementById('crs-overlay');
+    if (!crsOverlay || !crsOverlay.classList.contains('is-visible')) return;
+
+    document.body.classList.remove('overlay-open');
+    crsOverlay.classList.add('is-closing');
+    crsOverlay.classList.remove('is-visible');
+
+    setTimeout(() => {
+        crsOverlay.classList.remove('is-closing');
+    }, 450);
+}
+
+function handleCrsAction() {
+    const crsOverlay = document.getElementById('crs-overlay');
+    if (crsOverlay && crsOverlay.classList.contains('is-visible')) {
+        closeCrsOverlaySmoothly();
+    } else {
+        openCrsOverlay();
+    }
+}
+
+// Klick auf das Schließen-X (#crs-close) abfangen
+document.addEventListener('click', (e) => {
+    if (e.target.closest('#crs-close')) {
+        closeCrsOverlaySmoothly();
+    }
+});
+
 
 function toggleMenu() {
     menuButton.classList.toggle('is-active');
@@ -460,6 +518,7 @@ subButtons.forEach(function(button) {
 });
 
 function handleSubButtonClick(name) {
+    closeCrsOverlaySmoothly();
     menuButton.classList.remove('is-active');
     menuDropdown.classList.remove('is-open');
 
@@ -717,30 +776,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// --- HINTERGRUND-DIASHOW FÜR MODUS 'OFF' (MANUELLE AUSWAHL AUS HTML) ---
+// --- HINTERGRUND-DIASHOW FÜR MODUS 'OFF' ---
 const bgSlideshow = document.getElementById('bg-slideshow');
 let slideshowTimer = null;
 let currentSlideIndex = 0;
+let isSlideHovered = false; // Pausiert die Diashow beim Hovern
+
+if (bgSlideshow) {
+    // Erkennt, wenn die Maus auf ein Bild fährt oder es wieder verlässt
+    bgSlideshow.addEventListener('mouseover', (e) => {
+        if (e.target.closest('.bg-slide.is-active')) {
+            isSlideHovered = true;
+        }
+    });
+
+    bgSlideshow.addEventListener('mouseout', (e) => {
+        if (e.target.closest('.bg-slide.is-active')) {
+            isSlideHovered = false;
+        }
+    });
+}
 
 function startBgSlideshow() {
     if (!bgSlideshow) return;
     
-    // Liest nur die Bilder aus, die du selbst im HTML in #bg-slideshow eingetragen hast
-    const slideElements = bgSlideshow.querySelectorAll('.bg-slide-img');
+    const slideElements = bgSlideshow.querySelectorAll('.bg-slide');
     if (slideElements.length === 0) return;
 
     bgSlideshow.classList.add('is-visible');
-
     clearInterval(slideshowTimer);
 
-    // Alle 5 Sekunden (5000 ms) sanft zum nächsten Bild wechseln
+    // Alle 10 Sekunden (10000 ms) prüfen, ob gewechselt werden darf
     slideshowTimer = setInterval(() => {
-        if (slideElements.length <= 1) return;
+        // Wenn das Bild gerade gehovert wird (rot ist) oder nur 1 Bild existiert -> nicht wechseln
+        if (slideElements.length <= 1 || isSlideHovered) return;
 
         slideElements[currentSlideIndex].classList.remove('is-active');
         currentSlideIndex = (currentSlideIndex + 1) % slideElements.length;
         slideElements[currentSlideIndex].classList.add('is-active');
-    }, 5000);
+    }, 10000);
 }
 
 function stopBgSlideshow() {
@@ -748,4 +822,30 @@ function stopBgSlideshow() {
     bgSlideshow.classList.remove('is-visible');
     clearInterval(slideshowTimer);
     slideshowTimer = null;
+    isSlideHovered = false; // Status beim Stoppen zurücksetzen
 }
+
+// Diashow beim Laden der Seite direkt starten, da Standardmodus = 'off'
+if (currentAnimationMode === 'off') {
+    startBgSlideshow();
+}
+
+// --- IMPRESSUM BUTTON UNTEN LINKS ---
+document.addEventListener('click', (e) => {
+    const impressumContainer = document.getElementById('impressum-container');
+    if (!impressumContainer) return;
+
+    if (e.target.closest('#impressum-container')) {
+        impressumContainer.classList.toggle('is-open');
+    } else {
+        impressumContainer.classList.remove('is-open');
+    }
+});
+
+// Auch bei Klicks auf Buttons mit stopPropagation (z. B. animation, filter) schließen
+document.addEventListener('mousedown', (e) => {
+    const impressumContainer = document.getElementById('impressum-container');
+    if (impressumContainer && !e.target.closest('#impressum-container')) {
+        impressumContainer.classList.remove('is-open');
+    }
+});
