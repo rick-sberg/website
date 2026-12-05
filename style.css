@@ -66,7 +66,7 @@ html, body, a, button, * {
     font: inherit;
     position: fixed;
     top: 20px;
-    z-index: 10;
+    z-index: 20;
     display: flex;
 }
 
@@ -164,13 +164,13 @@ html, body, a, button, * {
     font-size: 12px;
     cursor: pointer;
     letter-spacing: -0.05em;
-    margin-top: /*12px*/ 8px;        /* Abstand zwischen den einzelnen Buttons */
+    margin-top: 8px;        /* Abstand zwischen den einzelnen Buttons */
     margin-bottom: 0;
     margin-right: 0;
 
     display: inline-block;
     opacity: 0;
-    transition: color 0.3s ease, opacity 0.4s ease;
+    transition: color 0.2s ease 0s, opacity 0.4s ease;
 }
 
 .sub-btn:last-child {
@@ -190,9 +190,9 @@ html, body, a, button, * {
 }
 
 /* versetzte Startzeiten für die Unterwörter */
-.menu-dropdown.is-open .sub-btn:nth-of-type(1) { transition-delay: 0.15s; }
-.menu-dropdown.is-open .sub-btn:nth-of-type(2) { transition-delay: 0.3s; }
-.menu-dropdown.is-open .sub-btn:nth-of-type(3) { transition-delay: 0.45s; }
+.menu-dropdown.is-open .sub-btn:nth-of-type(1) { transition-delay: 0s, 0.15s; }
+.menu-dropdown.is-open .sub-btn:nth-of-type(2) { transition-delay: 0s, 0.30s; }
+.menu-dropdown.is-open .sub-btn:nth-of-type(3) { transition-delay: 0s, 0.45s; }
 
 /* wenn MENU sich schließt: alle gleichzeitig, Linie verschwindet */
 .menu-dropdown:not(.is-open)
@@ -202,10 +202,9 @@ html, body, a, button, * {
 }
 
 /* versetzte Startzeiten für die Unterwörter */
-.menu-dropdown:not(.is-open) .sub-btn:nth-of-type(1) { transition-delay: 0.2s; }
-.menu-dropdown:not(.is-open) .sub-btn:nth-of-type(2) { transition-delay: 0.1s; }
-.menu-dropdown:not(.is-open) .sub-btn:nth-of-type(3) { transition-delay: 0s; }
-
+.menu-dropdown:not(.is-open) .sub-btn:nth-of-type(1) { transition-delay: 0s, 0.2s; }
+.menu-dropdown:not(.is-open) .sub-btn:nth-of-type(2) { transition-delay: 0s, 0.1s; }
+.menu-dropdown:not(.is-open) .sub-btn:nth-of-type(3) { transition-delay: 0s, 0s; }
 
 .menu-dropdown:not(.is-open)
 .menu-line {
@@ -226,6 +225,7 @@ html, body, a, button, * {
     width: 100vw;
     height: calc(100vh - 20px);
     overflow-y: auto;
+    z-index: 5;
     padding-bottom: 80px;
 
     scrollbar-width: none;
@@ -280,6 +280,7 @@ html, body, a, button, * {
     cursor: pointer;
     width: 14px;
     height: 14px;
+    margin-left: -1.75px;
 }
 
 /* X aus Linien */
@@ -455,6 +456,65 @@ html, body, a, button, * {
 .work-gallery.is-visible .gallery-column .gallery-item:nth-of-type(7) { animation-delay: 0.35s; }
 
 
+/* --- IMPRESSUM UNTEN LINKS (SANFTER CROSSFADE WIE ANIMATION) --- */
+.impressum-container {
+    position: fixed;
+    bottom: 20px;
+    left: 25px;
+    z-index: 100;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.impressum-label,
+.impressum-text {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: #ffffff;
+    white-space: nowrap;
+    transition: opacity 0.3s ease, visibility 0.3s ease, color 0.3s ease;
+}
+
+/* Standard: "impressum" sichtbar, Copyright sanft ausgeblendet */
+.impressum-label {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.impressum-label:hover {
+    color: #FF0000;
+}
+
+.impressum-text {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Geöffneter Zustand (.is-open): Weicher Crossfade */
+.impressum-container.is-open .impressum-label {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.impressum-container.is-open .impressum-text {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
 
 /* --- ANIMATION-MENÜ UNTEN RECHTS (SANFTER ÜBERGANG & EXAKTE HÖHE) --- */
 .animation-menu-container {
@@ -484,7 +544,7 @@ html, body, a, button, * {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    padding: 3px 10px; /* Exakt gleiches Padding wie .anim-opt */
+    padding: 3px 0 3px 10px; /* Exakt gleiches Padding wie .anim-opt */
     line-height: 1;
 }
 
@@ -574,7 +634,7 @@ html, body, a, button, * {
     left: 0;
     width: 100vw;
     height: 100vh;
-    z-index: -2;
+    z-index: 1; /* Liegt über dem blauen Body, aber unter Navigation (z-index: 10) und Galerie */
     pointer-events: none;
     overflow: hidden;
     
@@ -588,26 +648,59 @@ html, body, a, button, * {
     visibility: visible;
 }
 
-.bg-slide-img {
+.bg-slide {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    
-    /* Begrenzt die maximale Größe und lässt rundherum blauen Rand */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.8s ease-in-out, visibility 1.8s ease-in-out;
+}
+
+.bg-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto; /* Nur das aktive Bild reagiert auf Hover */
+}
+
+/* Beide Bildversionen liegen exakt deckungsgleich übereinander */
+.bg-slide img {
     max-width: 65vw;
     max-height: 75vh;
     width: auto;
     height: auto;
-    object-fit: contain;
-    
-    opacity: 0;
-    transition: opacity 1.8s ease-in-out;
+    display: block;
 }
 
-.bg-slide-img.is-active {
+.bg-slide .slide-hover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    /* Sanftes Ein- und Ausblenden beim Hovern (ca. 0.8s wie beim Fading) */
+    transition: opacity 0.8s ease-in-out;
+}
+
+/* Beim Hovern über das Bild wird die blau-rote Version sanft eingeblendet */
+.bg-slide.is-active:hover .slide-hover {
     opacity: 1;
 }
+
+
+/* Hintergrund-Elemente ausblenden, sobald Work (oder ein Overlay) geöffnet ist */
+body.work-open .bg-slideshow,
+body.work-open #cursor-canvas,
+body.work-open .animation-menu-container,
+body.work-open .draw-hint {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
 
 /* --- TOUCH-GERÄTE: CUSTOM CURSOR AUSBLENDEN --- */
 @media (hover: none) and (pointer: coarse) {
@@ -618,6 +711,230 @@ html, body, a, button, * {
         display: none !important;
     }
 }
+
+/* Hintergrund-Elemente ausblenden, sobald Work ODER CRS geöffnet ist */
+/* 1. Hintergrund-Elemente und Zeichenhinweise ausblenden */
+body.work-open .bg-slideshow,
+body.work-open #cursor-canvas,
+body.work-open .draw-hint,
+body.overlay-open .bg-slideshow,
+body.overlay-open #cursor-canvas,
+body.overlay-open .draw-hint {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* 2. "animation" bleibt sichtbar, ist aber deaktiviert und leicht ausgegraut */
+body.work-open .animation-menu-container,
+body.overlay-open .animation-menu-container {
+    opacity: 0.35 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease;
+}
+
+body.work-open .animation-menu-container *,
+body.overlay-open .animation-menu-container * {
+    pointer-events: none !important;
+    color: #ffffff !important;
+}
+
+
+
+
+/* --- CRS OVERLAY --- */
+.crs-overlay {
+    position: fixed;
+    top: 20px; /* Exakt gleiche Höhe wie work-gallery */
+    left: 0;
+    width: 100vw;
+    height: calc(100vh - 20px);
+    overflow-y: auto;
+    padding-bottom: 80px;
+    z-index: 5;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.crs-overlay::-webkit-scrollbar {
+    display: none;
+}
+
+.crs-overlay.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+/* Exakt dieselbe Breite & Zentrierung wie .gallery-content bei work */
+.crs-content {
+    width: 70vw;
+    margin: 0 auto;
+}
+
+.crs-header {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    height: 24px; /* Entspricht der Zeilenhöhe von X + filter-btn bei work */
+    margin-bottom: 10px;
+}
+
+/* Container für die zwei vertikalen Linien + Text dazwischen */
+.crs-body {
+    position: relative;
+    width: 100%;
+    padding: 0 11px 0 35px;
+}
+
+/* Vertikale gestrichelte Linien auf exakt den X-Positionen der work-Galerie */
+.crs-line {
+    position: absolute;
+    top: 0px;
+    bottom: 0;
+    width: 0.5px;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        #ffffff 0px,
+        #ffffff 4px,
+        transparent 4px,
+        transparent 8px
+    );
+    transform-origin: top;
+    transform: scaleY(0);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.crs-line-left {
+    left: 0;
+}
+
+.crs-line-right {
+    right: 0;
+}
+
+/* Beim Öffnen rollen die Linien vom oberen Rand aus nach unten */
+.crs-overlay.is-visible .crs-line {
+    transform: scaleY(1);
+    transition-delay: 0.05s;
+}
+
+/* Mehrzeiliger Text dazwischen */
+.crs-text {
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.35;
+    letter-spacing: -0.05em;
+    color: #ffffff;
+}
+
+/* Jeder Absatz (<p>) startet unsichtbar und leicht nach unten versetzt */
+.crs-text p {
+    margin: 0 0 16px 0;
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+.crs-text p:last-child {
+    margin-bottom: 0;
+}
+
+@keyframes crsTextFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.crs-row {
+    display: grid;
+    grid-template-columns: 140px 1fr; /* 140px = die exakte X-Position der zweiten Spalte! */
+}
+
+.crs-text a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    justify-self: start;
+}
+
+.crs-text a:hover {
+    color: #FF0000;
+}
+
+/* Beim Öffnen faden die Absätze nacheinander ein */
+.crs-overlay.is-visible .crs-text p {
+    animation: crsTextFadeIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Versetzte Startzeiten für bis zu 8 Absätze (exakt im 0.06s-Rhythmus) */
+.crs-overlay.is-visible .crs-text p:nth-of-type(1) { animation-delay: 0.08s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(2) { animation-delay: 0.14s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(3) { animation-delay: 0.20s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(4) { animation-delay: 0.26s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(5) { animation-delay: 0.32s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(6) { animation-delay: 0.38s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(7) { animation-delay: 0.44s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(8) { animation-delay: 0.50s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(9) { animation-delay: 0.56s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(10) { animation-delay: 0.62s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(11) { animation-delay: 0.68s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(12) { animation-delay: 0.74s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(13) { animation-delay: 0.80s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(14) { animation-delay: 0.86s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(15) { animation-delay: 0.92s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(16) { animation-delay: 0.98s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(17) { animation-delay: 1.04s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(18) { animation-delay: 1.10s; }
+.crs-overlay.is-visible .crs-text p:nth-of-type(19) { animation-delay: 1.16s; }
+
+/* Hält alle Absätze beim Schließen sichtbar, während der Container weich ausfadet */
+.crs-overlay.is-closing .crs-text p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- MOBILE ANPASSUNG FÜR CRS (IDENTISCH ZU WORK) --- */
+@media (hover: none) and (pointer: coarse) and (max-width: 768px) {
+    .crs-overlay {
+        top: 66px;
+        height: calc(100vh - 66px);
+        padding-bottom: 100px;
+    }
+
+    .crs-content {
+        width: calc(100vw - 50px);
+        margin: 0 auto;
+    }
+
+    .crs-header {
+        height: 14px;
+        margin-bottom: 12px;
+    }
+
+    .crs-line {
+        top: 0px;
+    }
+
+    .crs-body {
+        padding: 0 11px 0 10px;
+    }
+}
+
 
 /* =========================================================
    MOBILE ANPASSUNG: WORK-GALERIE & FILTER
@@ -647,6 +964,7 @@ html, body, a, button, * {
         top: 66px;
         height: calc(100vh - 66px);
         padding-bottom: 100px;
+        z-index: 5;
     }
 
     .gallery-content {
@@ -766,14 +1084,4 @@ html, body, a, button, * {
         margin-bottom: 10px;
     }
 
-    /* 6. Bei offenem WORK: Animations-Menü, Hinweise, Canvas & Slideshow ausblenden */
-    body.work-open .animation-menu-container,
-    body.work-open .draw-hint,
-    body.work-open #cursor-canvas,
-    body.work-open .bg-slideshow {
-        opacity: 0 !important;
-        visibility: hidden !important;
-        pointer-events: none !important;
-        transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
 }
